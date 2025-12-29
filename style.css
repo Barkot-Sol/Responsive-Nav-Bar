@@ -1,0 +1,135 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #c9d1db;
+}
+nav{
+    background-color: #323131;
+    color: #ffffff;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+.nav-title{
+    margin: auto;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.nav-list{
+    display: none;
+}
+.nav-images{
+    display: none;
+}
+.hamburger{
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+.hamburger span{
+    width: 25px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+.hamburger.active span:nth-child(1){
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2){
+    opacity: 0;
+}
+.hamburger.active span:nth-child(3){
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+.sidebar{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background-color: #333333;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    z-index: 1000;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar.active{
+    max-height: 500px; 
+}
+.sidebar-nav-list{
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-nav-list a{
+    color: #ffffff;
+    text-decoration: none;
+    margin: 15px 0;
+    font-size: 1.2rem;
+    transform: 0.5s ease;
+}
+.sidebar-nav-list a:hover{
+    background: #575757;
+    padding: 10px;   
+}
+    
+
+@media screen and (min-width: 800px) {
+    nav{
+        background-color: #333333;
+        color: #ffffff;
+        padding: 10px 0;
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        align-items: center;
+    }
+    .navbar{
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        align-items: center;
+    }
+    .nav-title{
+        margin: auto;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+    .nav-list{
+        display: flex;
+        justify-content: center;
+    }
+    .nav-list a{
+        color: #ffffff;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+    .nav-images{
+        display: flex;
+        justify-content: flex-end;
+        margin: auto;
+    }
+    .nav-images img{
+        width: 24px;
+        height: 24px;
+        margin-left: 10px;
+    }
+    .hamburger{
+        display: none;
+    }
+    .sidebar{
+        display: none;
+    }
+}
+
+
+
